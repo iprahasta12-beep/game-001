@@ -7,6 +7,10 @@ Unzip the whole folder, then double-click `index.html`. It runs offline in any c
 | Input | Action |
 |---|---|
 | Spin or Space | Start a round. Press again to speed up the current one |
+| Bet − and + | Change the bet. Hold to go faster. Tap the bet amount for a list |
+| Tap a symbol | Its power, prize and rules, between rounds |
+| Info | Game rules |
+| Menu | Sound, music, speed, space bar, intro screen |
 | T | Turbo: ×1, ×1.8, ×3 |
 | M | Sound on or off |
 | D, or the Test tab | Test tools |
@@ -33,15 +37,23 @@ Each book has `id`, `mode` (`base`, `trail`, `temple`, `tomb` or `city`), `payou
 |---|---|
 | `reveal` | Gems, keys, relics and scatters on the boards |
 | `power` | Total gem power |
+| `boost` | Treasure boost for the round: ×1, ×2 or ×5 |
 | `unlock` | A multiplier box opens. `pos` is the key, or null for an automatic box |
 | `charge` | One gem charges one or more relics |
 | `scatterCache` | Exactly 2 scatters pay |
-| `roundWin` | Round total. `amount` and `total` are in × bet |
+| `roundWin` | `amount` = (`prizes` + `cache`) × `boost` × `box`. `total` is the raw total so far. Both are in × bet |
 | `featureStart`, `featureEnd` | A bonus starts or ends |
-| `maxWin` | The win limit was reached |
-| `finalWin` | End of the play |
+| `maxWin` | The raw total is above the win limit |
+| `finalWin` | `raw` total, `rounding` to the nearest 0.1×, `overMax` cut by the 5,000× limit, and the paid `amount` |
 
-**The built-in odds are mock values copied from the example. They pay far more than a real game and are not certified math.** The weights are at the top of `js/math.js`.
+## Rules and odds
+
+The game follows the official rules PDF, with Treasure Digger names. Two things differ or were filled in:
+
+- The boards are 6 columns by 3 rows, to fit the board art. The PDF says 5 columns.
+- The PDF gives the bonus frequencies and a 96.70% return, but no odds for gems, relics, keys, boxes or boost. The odds at the top of `js/math.js` are our own, tuned to a 96.70% return in every mode. **They are test odds, not certified math.**
+
+`node tools/tune-math.js` works out the return of each mode from the odds. After changing any odds, copy its "needs rich" values into `rich` in `js/math.js`. `node tools/check-math.js` plays many rounds, checks that every book adds up, and prints the measured return.
 
 ## Changing things
 
@@ -49,7 +61,6 @@ Each book has `id`, `mode` (`base`, `trail`, `temple`, `tomb` or `city`), `payou
 - **Gems, boards, background:** replace a file in `assets/`, keeping its name, then run `node tools/bake-art.js`.
 - **Relics and scatter:** these are Spine 4.3 skeletons in `assets/spine/`. Export the new version from Spine 4.3 as JSON with a one-page atlas and WebP or PNG image, keep the file names, then run `node tools/bake-art.js`. Relics need a `charge` animation. The scatter needs `land`, `wait` and `trigger`. A `_stone` image is a grey copy of a relic's page and must match its atlas layout.
 - **Flat images:** `relic1` to `relic5` and `scatter` in `assets/` are only used in the menus.
-- **Check the mock math:** `node tools/check-math.js`
 
 ## Licences
 

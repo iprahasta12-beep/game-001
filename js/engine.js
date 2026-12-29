@@ -69,7 +69,7 @@ const Books = { loaded: null, at: {}, name: '',
     if (this.loaded && !force) { const set = this.loaded.filter(b => (b.mode || 'base') === mode); if (set.length) { const i = this.at[mode] || 0; this.at[mode] = i + 1; return set[i % set.length]; } }
     return TD.MockMath.play({ mode, force }); },
   load(text, name) { let d; try { d = JSON.parse(text); } catch (e) { d = text.trim().split(/\r?\n/).map(l => JSON.parse(l)); }
-    d = Array.isArray(d) ? d : d.books || [d]; const known = ['reveal', 'power', 'unlock', 'charge', 'scatterCache', 'roundWin', 'maxWin', 'featureStart', 'featureEnd', 'finalWin'];
+    d = Array.isArray(d) ? d : d.books || [d]; const known = ['reveal', 'power', 'boost', 'unlock', 'charge', 'scatterCache', 'roundWin', 'maxWin', 'featureStart', 'featureEnd', 'finalWin'];
     d.forEach((b, i) => { if (typeof b.payoutMultiplier !== 'number' || !Array.isArray(b.events) || !b.events.some(e => e.type === 'reveal')) throw Error(`Book ${i + 1} needs payoutMultiplier and events with a reveal.`); const x = b.events.find(e => !known.includes(e.type)); if (x) throw Error(`Book ${i + 1} has an unknown event type: ${x.type}`);
       const N = TD.CONFIG.cols * TD.CONFIG.rows, at = p => Number.isInteger(p) && p >= 0 && p < N;
       b.events.forEach(e => { if (e.type === 'reveal' && !(Array.isArray(e.gems) && Array.isArray(e.relics) && Array.isArray(e.scatters) && e.gems.every(g => at(g.pos) && (g.key || TD.CONFIG.gems[g.power])) && e.relics.every(r => at(r.pos) && TD.CONFIG.relics[r.relic]) && e.scatters.every(at))) throw Error(`Book ${i + 1} has a reveal with an unknown symbol or cell.`); }); });

@@ -30,6 +30,8 @@ TD.CONFIG = {
     6: { id: 'city',   name: 'Lost City',     rounds: 16, atk: 3, tre: 3, price: 320, desc: '16 rounds, +3 gems, +3 relics, box 1 always open', tint: 0xffa0ff, glow: 0xd08cff, autoBox: true },
   },
   scatterCache: 2, maxBox: 15, maxWin: 5000,
+  odds: { 3: 280.19, 4: 933.97, 5: 4202.86, 6: 8172.22 },   // scatters → a natural bonus once in this many base spins
+  baseMaxWin: 4767.4,                                       // shown in the rules, from the official rules PDF
 };
 if (typeof module !== 'undefined') module.exports = TD;
 })(typeof window !== 'undefined' ? window : globalThis);

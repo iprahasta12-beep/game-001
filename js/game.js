@@ -43,7 +43,8 @@ class Board { constructor(kind) { const g = GRID[kind], b = spr('board_' + kind)
     this.mask = new P.Graphics().rect(g.cx[0] - w / 2, this.top, g.cx[6] - g.cx[0], this.gridH).fill(0xffffff); this.mask.visible = false;
     this.view = box(b, this.cells, this.mask); this.sym = Array(18).fill(null); this.g = g; }
   pos(i) { const c = i % 6, r = Math.floor(i / 6), { cx, ry } = this.g; return { x: (cx[c] + cx[c + 1]) / 2 - this.w / 2, y: (ry[r] + ry[r + 1]) / 2 - this.h / 2 }; }
-  put(i, s) { this.sym[i] = s; const p = this.pos(i); s.position.set(p.x, p.y); s.home = p; this.cells.addChild(s); return s; }
+  put(i, s) { this.sym[i] = s; const p = this.pos(i); s.position.set(p.x, p.y); s.home = p; this.cells.addChild(s);
+    s.eventMode = 'static'; s.cursor = 'pointer'; s.hitArea = new P.Rectangle(-this.cellW / 2, -96, this.cellW, 192); s.on('pointertap', () => { if (!S.busy) TD.UI.symbol(s.scatter ? { scatter: true } : s.data); }); return s; }   // tap a symbol between rounds for its details
   clip(on) { this.mask.visible = on; this.cells.mask = on ? this.mask : null; }
   async clear() { this.clip(true); const jobs = this.sym.map((s, i) => s && tween(240, k => { s.y = s.home.y + this.gridH * 1.15 * k; }, { ease: E.inQ, delay: (i % 6) * 35 + (2 - Math.floor(i / 6)) * 30 }).then(() => s.destroy({ children: true }))); await Promise.all(jobs); this.sym.fill(null); }
   async drop(list) { this.clip(true); await Promise.all(list.map(([i, s, kind]) => { this.put(i, s); const c = i % 6, r = Math.floor(i / 6), y = s.home.y, from = y - this.gridH * 1.2; s.y = from;
@@ -88,18 +89,19 @@ function scatterRig(w, h, onEvent) { const c = box(), sp = spineSym('scatter'), 
   const go = n => { sp.state.setAnimation(0, n, false); sp.state.addAnimation(0, 'wait', true, 0); }; c.land = () => go('land'); c.trigger = () => go('trigger'); c.animate = dt => sp.update(dt / 1000); c.animate(0); return c; }
 function scatterSym() { const c = box(); c.scatter = true; c.phase = Math.random() * 6; c.glow = fit(spr('soft'), 340); c.glow.tint = 0x3fe8d8; c.glow.blendMode = 'add'; c.glow.alpha = 0; c.rig = scatterRig(214, 188, n => { if (n === 'sfx_needle_lock' && c.lead) Snd.play('key'); if (n === 'fx_burst') { const p = at(c); fx.sparks(p, 24, 0x7ff5e0, 1.1); fx.glow(p, 260, 0xffe9a0); if (c.lead) { Snd.play('box'); shake(8); } } }); c.art = box(c.rig); c.animate = (dt, now) => c.rig.animate(dt); c.addChild(c.glow, c.art); return c; }
 
-/* ---------- top panel: power, multiplier boxes ---------- */
+/* ---------- top panel: power, treasure boost, multiplier boxes ---------- */
 const LINE = { color: 0x9a9a9a, width: 4 }, DARK = { color: 0x00120f, alpha: .72 };
 const panel = box(), PW = 1000, PH = 140;
-panel.addChild(new P.Graphics().roundRect(-PW / 2, -PH / 2, PW, PH, 26).fill(DARK).stroke(LINE).moveTo(-45, -PH / 2 + 14).lineTo(-45, PH / 2 - 14).stroke({ color: 0x777777, width: 3 }));
-const powerT = txt('0', 66, { x: -272, y: 20 }), multL = txt('MULTIPLIER', 27, { x: 228, y: -45, ls: 2, fill: 0x8c8a62 });
-panel.addChild(txt('POWER', 27, { x: -272, y: -45, ls: 2 }), powerT, multL);
+panel.addChild(new P.Graphics().roundRect(-PW / 2, -PH / 2, PW, PH, 26).fill(DARK).stroke(LINE).moveTo(-215, -PH / 2 + 14).lineTo(-215, PH / 2 - 14).moveTo(10, -PH / 2 + 14).lineTo(10, PH / 2 - 14).stroke({ color: 0x777777, width: 3 }));
+const powerT = txt('0', 66, { x: -358, y: 20 }), boostT = txt('×1', 58, { x: -102, y: 20, fill: 0x8c8a62 }), multL = txt('MULTIPLIER', 27, { x: 254, y: -45, ls: 2, fill: 0x8c8a62 });
+panel.addChild(txt('POWER', 27, { x: -358, y: -45, ls: 2 }), txt('BOOST', 27, { x: -102, y: -45, ls: 2, fill: 0x8c8a62 }), powerT, boostT, multL);
 const slots = [0, 1, 2].map(i => { const c = box(), g = new P.Graphics(), lock = new P.Graphics().roundRect(-14, -4, 28, 23, 4).fill(0x8c8a62).moveTo(-9, -4).lineTo(-9, -11).arc(0, -11, 9, Math.PI, 0).lineTo(9, -4).stroke({ color: 0x8c8a62, width: 5 }).circle(0, 6, 4).fill(0x00120f), t = txt('', 44, { fill: GOLDF });
-  c.addChild(g, lock, t); c.position.set(90 + i * 138, 24); panel.addChild(c);
+  c.addChild(g, lock, t); c.position.set(116 + i * 138, 24); panel.addChild(c);
   c.set = v => { lock.visible = !v; t.text = v ? '×' + v : ''; g.clear().roundRect(-52, -33, 104, 66, 12).fill(v ? { color: 0x3a2500, alpha: .9 } : DARK).stroke({ color: v ? 0xffc23a : 0x8a8a8a, width: 4 }); }; c.set(0); return c; });
 const pop = (o, s = 1.3, ms = 320) => tween(ms, k => o.scale.set(lerp(s, 1, k)), { ease: E.outC });
 function setPower(n) { powerT.text = n; }
-function resetPanel() { setPower(0); slots.forEach(s => s.set(0)); multL.text = 'MULTIPLIER'; multL.style.fill = 0x8c8a62; }
+function setBoost(n) { boostT.text = '×' + n; boostT.style.fill = n > 1 ? GOLDF : 0x8c8a62; }
+function resetPanel() { setPower(0); setBoost(1); slots.forEach(s => s.set(0)); multL.text = 'MULTIPLIER'; multL.style.fill = 0x8c8a62; }
 
 /* ---------- header: game title in base play, bonus info in a bonus ---------- */
 const title = box(txt(C.title, 76, { fill: goldFill(), stroke: 9, ls: 3, shadow: true })), featH = box(), featName = txt('', 60, { fill: goldFill(), stroke: 8, ls: 2, y: -34, shadow: true }), featL = txt('', 32, { x: -24, y: 38, ax: 1 }), featR = txt('', 32, { x: 24, y: 38, ax: 0, fill: 0xffd45a });
@@ -110,37 +112,41 @@ const btns = {};
 function button(id, w, draw, on, r = 20) { const c = box(), g = new P.Graphics(), face = box(); c.addChild(g, face); c.w = w;
   c.paint = (active = false) => { g.clear(); (r === 'round' ? g.circle(0, 0, w / 2) : g.roundRect(-w / 2, -w / 2, w, w, r)).fill(active ? { color: 0x5a3b00, alpha: .9 } : DARK).stroke(active ? { color: 0xffc23a, width: 5 } : LINE); }; c.paint(); draw(face, c);
   c.eventMode = 'static'; c.cursor = 'pointer'; let down = 0; const to = s => { const a = c.scale.x / (c.base || 1); let t = 0; const id2 = ++down; const f = tk => { if (id2 !== down) return app.ticker.remove(f); t += tk.deltaMS / 90; c.scale.set((c.base || 1) * lerp(a, s, Math.min(1, t))); if (t >= 1) app.ticker.remove(f); }; app.ticker.add(f); };
-  c.on('pointerover', () => { if (!c.off_) to(1.05); }).on('pointerout', () => to(1)).on('pointerdown', () => { if (!c.off_) to(.92); }).on('pointerup', () => to(1)).on('pointertap', () => { if (!c.off_) { Snd.unlock(); on(); } });
+  c.on('pointerover', () => { if (!c.off_) to(1.05); }).on('pointerout', () => to(1)).on('pointerdown', () => { if (!c.off_) to(.92); }).on('pointerup', () => to(1)).on('pointertap', () => { if (c.held) return void (c.held = false); if (!c.off_) { Snd.unlock(); on(); } });
+  c.repeat = () => { let t; const stop = () => clearTimeout(t); c.on('pointerdown', () => { stop(); c.held = false; let ms = 200; const go = () => { if (c.off_) return; c.held = true; on(); ms = Math.max(70, ms * .85); t = setTimeout(go, ms); }; t = setTimeout(go, 420); }).on('pointerup', stop).on('pointerupoutside', stop).on('pointerout', stop).on('pointercancel', stop); return c; };   // hold a button to keep going
   c.enable = v => { c.off_ = !v; c.alpha = v ? 1 : .4; c.cursor = v ? 'pointer' : 'default'; }; btns[id] = c; hud.addChild(c); return c; }
 const lab = (f, s, y = 0, size = 25) => { const t = txt(s, size, { font: UI, y, fill: 0xffffff }); f.addChild(t); return t; };
 let spinIcon, stopIcon;
 button('spin', 236, f => { const R = 62; spinIcon = new P.Graphics().arc(0, 0, R, .95, Math.PI * 2 - .3).stroke({ color: CREAM, width: 15, cap: 'round' }).poly([R - 34, -30, R + 26, -40, R + 10, 14]).fill(CREAM); stopIcon = new P.Graphics().roundRect(-38, -38, 76, 76, 12).fill(CREAM); stopIcon.visible = false; f.addChild(spinIcon, stopIcon); }, () => press(), 'round');
-button('minus', 90, f => f.addChild(new P.Graphics().roundRect(-19, -3.5, 38, 7, 3).fill(0xffffff)), () => stepBet(-1), 'round');
-button('plus', 90, f => f.addChild(new P.Graphics().roundRect(-19, -3.5, 38, 7, 3).roundRect(-3.5, -19, 7, 38, 3).fill(0xffffff)), () => stepBet(1), 'round');
+button('minus', 90, f => f.addChild(new P.Graphics().roundRect(-19, -3.5, 38, 7, 3).fill(0xffffff)), () => stepBet(-1), 'round').repeat();
+button('plus', 90, f => f.addChild(new P.Graphics().roundRect(-19, -3.5, 38, 7, 3).roundRect(-3.5, -19, 7, 38, 3).fill(0xffffff)), () => stepBet(1), 'round').repeat();
 button('buy', 122, f => lab(f, 'BUY', 0, 32), () => TD.UI.buy());
 let autoLab, turboLab;
 button('auto', 118, f => { f.addChild(new P.Graphics().arc(0, -17, 23, .9, Math.PI * 2 - .35).stroke({ color: 0xffffff, width: 5, cap: 'round' }).poly([10, -28, 32, -32, 26, -12]).fill(0xffffff).poly([-7, -27, 11, -17, -7, -7]).fill(0xffffff)); autoLab = lab(f, 'AUTO', 33, 24); }, () => auto.on ? stopAuto() : TD.UI.auto());
 button('turbo', 118, f => { f.addChild(new P.Graphics().poly([8, -44, -17, -12, -3, -12, -9, 12, 17, -21, 3, -21]).fill(0xffffff)); turboLab = lab(f, 'TURBO', 33, 24); }, () => setTurbo((S.turbo + 1) % 3));
 button('menu', 118, f => { f.addChild(new P.Graphics().roundRect(-24, -33, 48, 5, 2).roundRect(-24, -17, 48, 5, 2).roundRect(-24, -1, 48, 5, 2).fill(0xffffff)); lab(f, 'MENU', 33, 24); }, () => TD.UI.menu());
+button('info', 104, f => f.addChild(new P.Graphics().circle(0, -24, 6.5).roundRect(-5.5, -9, 11, 38, 4).fill(0xffffff)), () => TD.UI.rules(), 'round');
 const YEL = 0xffec1f, readout = (l, ax) => { const c = box(txt(l, 27, { font: UI, fill: YEL, ax, y: -24 })), v = txt('', 42, { font: UI, ax, y: 18, fill: 0xffffff }); c.addChild(v); c.v = v; hud.addChild(c); return c; };
-const balR = readout('BALANCE', 0), winR = readout('WIN', .5), betR = readout('BET', 1);
+const balR = readout('BALANCE', 0), winR = readout('WIN', .5), betR = readout('BET', 1), resT = txt('', 24, { font: UI, fill: 0xffd45a }); hud.addChild(resT);
+betR.addChild(new P.Graphics().poly([-86, -29, -66, -29, -76, -18]).fill(YEL)); betR.hitArea = new P.Rectangle(-270, -52, 290, 116); betR.eventMode = 'static'; betR.cursor = 'pointer'; betR.on('pointertap', () => { if (!S.busy) { Snd.unlock(); TD.UI.bets(); } });   // tap the bet for a list
 
 /* ---------- state ---------- */
-const S = TD.S = { balance: C.startBalance, bet: C.bets.indexOf(C.startBet), turbo: 0, testSpeed: 1, busy: false, winShown: 0, book: null, history: [], space: true, force: '', freeForce: true };
+const S = TD.S = { balance: C.startBalance, bet: C.bets.indexOf(C.startBet), turbo: 0, testSpeed: 1, busy: false, winShown: 0, book: null, history: [], space: true, intro: true, force: '', freeForce: true };
 try { Object.assign(S, JSON.parse(localStorage.getItem('treasure-digger') || '{}')); } catch (e) {}
 if (!C.bets[S.bet]) S.bet = C.bets.indexOf(C.startBet); if (!(S.turbo in C.speeds)) S.turbo = 0; if (typeof S.sfx === 'boolean') Snd.sfx = S.sfx; if (typeof S.mus === 'boolean') Snd.music = S.mus;
-const save = () => { try { localStorage.setItem('treasure-digger', JSON.stringify({ bet: S.bet, turbo: S.turbo, space: S.space, sfx: Snd.sfx, mus: Snd.music })); } catch (e) {} };
+const save = () => { try { localStorage.setItem('treasure-digger', JSON.stringify({ bet: S.bet, turbo: S.turbo, space: S.space, intro: S.intro, sfx: Snd.sfx, mus: Snd.music })); } catch (e) {} };
 const auto = { on: false, left: 0, stopFeat: true }, bet = () => C.bets[S.bet], cents = n => Math.round(n * 100) / 100;
 let rushing = false; const speed = () => { Clock.speed = (rushing ? Math.max(C.rushSpeed, C.speeds[S.turbo]) : C.speeds[S.turbo]) * S.testSpeed; };
 const setBal = () => { balR.v.text = money(S.balance); };
 function setBet() { betR.v.text = money(bet()); btns.minus.enable(!S.busy && S.bet > 0); btns.plus.enable(!S.busy && S.bet < C.bets.length - 1); }
 function stepBet(d) { if (S.busy) return; S.bet = clamp(S.bet + d, 0, C.bets.length - 1); Snd.play('click'); setBet(); save(); }
+function pickBet(i) { if (S.busy) return; S.bet = i; setBet(); pop(betR.v, 1.25); save(); }
 function setTurbo(l) { S.turbo = l; speed(); turboLab.text = l ? '×' + C.speeds[l] : 'TURBO'; btns.turbo.paint(l > 0); Snd.play('click'); save(); }
-function lock(on) { S.busy = on; btns.buy.enable(!on); btns.menu.enable(!on || auto.on); setBet(); }
+function lock(on) { S.busy = on; btns.buy.enable(!on); btns.menu.enable(!on || auto.on); gemB.cells.eventMode = relB.cells.eventMode = on ? 'none' : 'passive'; setBet(); }
 function stopAuto() { auto.on = false; auto.left = 0; autoLab.text = 'AUTO'; btns.auto.paint(false); stopIcon.visible = false; spinIcon.visible = true; btns.menu.enable(!S.busy); }
 function startAuto(n, stopFeat) { auto.on = true; auto.left = n; auto.stopFeat = stopFeat; autoLab.text = n; btns.auto.paint(true); stopIcon.visible = true; spinIcon.visible = false; if (!S.busy) spin(); }
 let winJob = 0; function countWin(to, ms = 450) { const id = ++winJob, from = S.winShown; S.winShown = to; return tween(ms, k => { if (id === winJob) winR.v.text = money(lerp(from, to, k)); }, { ease: E.outQ }); }
-function zeroWin() { winJob++; S.winShown = 0; winR.v.text = money(0); }
+function zeroWin() { winJob++; S.winShown = 0; winR.v.text = money(0); resT.text = ''; }
 
 /* ---------- floating text ---------- */
 async function popText(p, s, { size = 54, fill = GOLDF, rise = 70, ms = 1000 } = {}) { const t = txt(s, size, { fill, stroke: 9, x: p.x, y: p.y }); top.addChild(t); const lim = LAY.W / 2 - 0; const half = t.width / 2 + 10; t.x = clamp(t.x, half, LAY.W - half);
@@ -156,10 +162,10 @@ async function chargeGem(e) {
   const g = gemB.sym[e.pos], tint = g.color, big = clamp(e.gemPower / 12, .1, 1); let left = e.gemPower; g.parent.addChild(g);
   await tween(230, k => { g.art.scale.set(1 + .22 * k); g.glow.alpha = k; g.art.rotation = Math.sin(k * 14) * .06; }); fx.ring(at(g), 150, tint); g.art.rotation = 0;
   for (const [i, h] of e.hits.entries()) {
-    const r = relB.sym[h.pos], to = at(r, 0, -10), from = at(g, 0, -14), ms = clamp(h.use * 60, 200, 640), start = h.power - h.use, l0 = left; let shown = 0;
+    const r = relB.sym[h.pos], to = at(r, 0, -10), from = at(g, 0, -14), ms = clamp(h.use * 60, 200, 640), start = h.power - h.use, l0 = left, p0 = R.power; let shown = 0;
     Snd.play('fly'); stream(from, to, clamp(h.use * 4, 16, 34), ms, tint, 58 + big * 26); await wait(FLY * .9);
-    r.charging = true; relB.cells.addChild(r); Snd.play('hit', e.gemPower); shake(2 + big * 6); fx.glow(to, 170 + big * 90, tint, 420); fx.ring(to, 140, tint); popText({ x: to.x - 40, y: to.y - 20 }, '+' + h.use, { size: 44, fill: 0xffffff, ms: 750, rise: 50 });
-    await tween(ms, (k, t) => { const n = Math.round(h.use * k), q = Math.sin(t * 25) * (1 - t); r.art.scale.set(1 + q * .07, 1 - q * .07); if (n === shown) return; shown = n; r.setGot(start + n); r.glow.alpha = .75 * (start + n) / h.cost; left = l0 - n; g.tag.set(String(left)); Snd.play('tick', n); }, { ease: E.lin });
+    r.charging = true; relB.cells.addChild(r); Snd.play('hit', e.gemPower); shake(2 + big * 6); pop(powerT, 1.18, ms); fx.glow(to, 170 + big * 90, tint, 420); fx.ring(to, 140, tint); popText({ x: to.x - 40, y: to.y - 20 }, '+' + h.use, { size: 44, fill: 0xffffff, ms: 750, rise: 50 });
+    await tween(ms, (k, t) => { const n = Math.round(h.use * k), q = Math.sin(t * 25) * (1 - t); r.art.scale.set(1 + q * .07, 1 - q * .07); if (n === shown) return; shown = n; r.setGot(start + n); r.glow.alpha = .75 * (start + n) / h.cost; left = l0 - n; g.tag.set(String(left)); R.power = p0 - n; setPower(R.power); Snd.play('tick', n); }, { ease: E.lin });
     r.art.scale.set(1); r.charging = false; if (h.woke) { const w = wake(r, h); if (i < e.hits.length - 1) await wait(220); else await w; } }
   await tween(170, k => { g.art.scale.set(lerp(1.22, 1, k)); g.glow.alpha = 1 - k; g.art.alpha = g.tag.alpha = lerp(1, .16, k); }); g.tag.set(String(e.gemPower));
 }
@@ -184,20 +190,23 @@ const EV = {
       await tween(460, (k, q) => { t.position.set(lerp(from.x, to.x, k), lerp(from.y, to.y, k)); t.scale.set(1 + Math.sin(q * Math.PI) * .25 - q * .2); if (q - last > .06) { last = q; fx.spawn({ x: t.x, y: t.y, size: 46, grow: -.5, life: 300, tint: s.color }); } }, { ease: E.inQ });
       t.destroy(); R.power += n; setPower(R.power); pop(powerT, 1.3, 200); fx.sparks(to, 7, s.color, .6); Snd.play('count', Math.min(40, R.power)); }));
     R.power = e.total; setPower(e.total); await wait(180); },
+  async boost(e) { setBoost(e.value); if (e.value > 1) { pop(boostT, 1.8, 450); Snd.play('box'); const p = at(boostT); fx.sparks(p, 22, GOLD); fx.glow(p, 200, GOLD); fx.ring(p, 180, GOLD); await wait(450); } },
   async unlock(e) { const s = slots[e.box], to = at(s); if (e.pos !== null && e.pos !== undefined) { const k = gemB.sym[e.pos], from = at(k), z = gemB.view.scale.x, f = gemSym(k.data); f.position.copyFrom(from); f.scale.set(z); top.addChild(f); k.art.alpha = .16; k.tag.alpha = .16; Snd.play('key');
       await tween(240, q => { f.scale.set(z * (1 + .5 * q)); f.glow.alpha = q; f.art.rotation = Math.sin(q * 12) * .15; }); let last = 0;
       await tween(480, (q, t) => { f.position.set(lerp(from.x, to.x, q), lerp(from.y, to.y, q) - Math.sin(t * Math.PI) * 60); f.scale.set(z * lerp(1.5, .7, q)); f.art.rotation = q * Math.PI * 2; if (t - last > .05) { last = t; fx.spawn({ x: f.x, y: f.y, size: 70, grow: -.5, life: 320, tint: GOLD }); } }, { ease: E.io }); f.destroy({ children: true }); }
     s.set(e.value); pop(s, 1.5, 420); Snd.play('box'); fx.sparks(to, 22, GOLD); fx.ring(to, 130, GOLD); multL.text = 'MULTIPLIER ×' + e.total; multL.style.fill = CREAM; await wait(240); },
   charge: chargeGem,
   async scatterCache(e) { e.positions.forEach(i => { const p = at(relB.sym[i]); relB.sym[i].lead = i === e.positions[0]; relB.sym[i].rig.trigger(); relB.cells.addChild(relB.sym[i]); tween(260, k => relB.sym[i].art.scale.set(1 + .22 * k), { ease: E.back }); fx.ring(p, 200, 0x7ff5e0, 600); fx.sparks(p, 20, 0x7ff5e0); fx.coinsTo(p, at(winR.v), 5); }); Snd.play('win'); R.run = cents(R.run + e.amount); countWin((R.base + R.run) * bet()); await Promise.all([wait(1900), popText(at(relB.view, 0, 40), `2 SCATTERS PAY ${xf(e.amount)}`, { size: 60, ms: 1700 })]); await Promise.all(e.positions.map(i => { const s = relB.sym[i]; return tween(200, k => s.art.scale.set(1.22 - .22 * k)); })); },
-  async roundWin(e) { if (e.amount && !REDUCE) relB.sym.forEach(s => { if (s && s.awake) s.play(); }); const m = e.box; if (e.raw > 0 && m > 1) { const c = at(relB.view, 0, 40); Snd.play('win'); popText(c, `${xf(cents(e.prizes + e.cache))} ×${m} = ${xf(e.raw)}`, { size: 62, ms: 1400, rise: 40 }); slots.forEach(s => pop(s, 1.3)); await wait(520); fx.coinsTo(c, at(winR.v), 16); }
+  async roundWin(e) { if (e.amount && !REDUCE) relB.sym.forEach(s => { if (s && s.awake) s.play(); }); const up = e.boost || 1, m = up * e.box; if (e.amount > 0 && m > 1) { const c = at(relB.view, 0, 40); Snd.play('win'); popText(c, `${xf(cents(e.prizes + e.cache))}${up > 1 ? ' ×' + up : ''}${e.box > 1 ? ' ×' + e.box : ''} = ${xf(e.amount)}`, { size: 62, ms: 1400, rise: 40 }); if (up > 1) pop(boostT, 1.6); if (e.box > 1) slots.forEach(s => pop(s, 1.3)); await wait(520); fx.coinsTo(c, at(winR.v), 16); }
     R.base = e.total; await countWin(e.total * bet(), e.amount ? 500 : 1); if (S.stage !== 'base') { featR.text = `BONUS WIN ${xf(cents(e.total - R.featStart))}`; if (e.amount) pop(featR, 1.25); }
     if (e.amount === 0) { Snd.play('lose'); await wait(160); } else if (e.amount >= C.bigWin) await banner(e.amount * bet(), e.amount); else { pop(winR.v, 1.25); await wait(260); } },
-  async maxWin() { shake(20); await popText(at(relB.view), 'MAX WIN REACHED', { size: 84, ms: 1800 }); },
+  async maxWin() { shake(20); await popText(at(relB.view), `MAX WIN ${C.maxWin.toLocaleString('en-US')}×`, { size: 96, ms: 1800 }); },
   async featureStart(e) { const F = Object.values(C.features).find(f => f.id === e.feature); let led = false; if (!e.bought) { relB.sym.forEach(s => { if (s && s.scatter) { const p = at(s); s.lead = !led; led = true; s.rig.trigger(); relB.cells.addChild(s); fx.ring(p, 260, 0x7ff5e0, 800); fx.sparks(p, 26, 0x7ff5e0); tween(380, k => s.art.scale.set(1 + .32 * k), { ease: E.back }); } }); Snd.play('scatter'); await wait(2000); }
     await featureCard(F, e); S.stage = F.id; R.featStart = R.base; mood(F); title.visible = false; featH.visible = true; featName.text = F.name.toUpperCase(); featL.text = `ROUND 0 / ${e.rounds}`; featR.text = `BONUS WIN ${xf(0)}`; shake(10); },
   async featureEnd(e) { if (e.amount > 0) await banner(e.amount * bet(), e.amount, 'BONUS WIN'); S.stage = 'base'; mood(null); featH.visible = false; title.visible = true; },
-  async finalWin() {},
+  async finalWin(e, b) { const pay = b.payoutMultiplier, raw = e.raw ?? R.base, parts = [`TOTAL ${xf(raw)}`];   // raw total, then what rounding or the win limit changed
+    if (e.rounding) parts.push(`ROUNDING ${e.rounding > 0 ? '+' : '−'}${xf(Math.abs(e.rounding))}`); if (e.overMax) parts.push(`MAX WIN −${xf(e.overMax)}`); if (parts.length > 1) parts.push(`PAID ${xf(pay)}`);
+    if (raw > 0) resT.text = parts.join('   '); if (Math.abs(S.winShown - pay * bet()) > .001) await countWin(pay * bet(), 700); },
 };
 
 /* ---------- full-screen moments ---------- */
@@ -244,7 +253,7 @@ const top = box(); shakeC.addChild(gemB.view, relB.view, panel, title, featH, hu
 const LAY = { W: 1080, H: 1920 };
  const put = (o, x, y, s = 1) => { o.position.set(x, y); o.base = s; o.scale.set(s); };
 put(title, 540, 124); put(featH, 540, 122); put(panel, 540, 306, .98); put(gemB.view, 540, 660, 1000 / gemB.w); put(relB.view, 540, 1200, 1000 / relB.w);
-put(btns.spin, 516, 1616); put(btns.minus, 330, 1616); put(btns.plus, 702, 1616); put(btns.buy, 112, 1616); put(btns.auto, 926, 1550); put(btns.turbo, 858, 1684); put(btns.menu, 994, 1684); put(balR, 44, 1822); put(winR, 540, 1822); put(betR, 1036, 1822);
+put(btns.spin, 516, 1616); put(btns.minus, 330, 1616); put(btns.plus, 702, 1616); put(btns.buy, 118, 1550); put(btns.info, 118, 1684); put(btns.auto, 926, 1550); put(btns.turbo, 858, 1684); put(btns.menu, 994, 1684); put(balR, 44, 1822); put(winR, 540, 1822); put(betR, 1036, 1822); put(resT, 540, 1890);
 function layout() { const w = app.screen.width, h = app.screen.height, k = Math.min(w / LAY.W, h / LAY.H); root.scale.set(k); root.position.set((w - LAY.W * k) / 2, (h - LAY.H * k) / 2);
   const z = Math.max(w / bg.texture.width, h / bg.texture.height) * 1.02; bg.scale.set(z); bg.position.set(w / 2, bg.texture.height * z / 2); wash.position.set(w / 2, h * .45); wash.width = w * 2; wash.height = h * 1.9; }   // background keeps its top edge, so the temple stays in view
 new ResizeObserver(() => app.queueResize()).observe(host);   // also follows the test panel opening
@@ -260,7 +269,7 @@ app.ticker.add(t => { const dt = Math.min(100, t.deltaMS), now = performance.now
 addEventListener('keydown', e => { if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || document.querySelector('dialog[open]') || /INPUT|SELECT|TEXTAREA|BUTTON|SUMMARY/.test(document.activeElement.tagName)) return; const k = e.key.toLowerCase();
   if (e.code === 'Space') { e.preventDefault(); if (S.space) { Snd.unlock(); press(); } } else if (k === 't') setTurbo((S.turbo + 1) % 3); else if (k === 'd') TD.UI.tools(); else if (k === 'm') { Snd.sfx = !Snd.sfx; save(); TD.UI.toast(Snd.sfx ? 'Sound on' : 'Sound off'); } });
 addEventListener('pointerdown', () => Snd.unlock());
-Object.assign(TD, { _relics: () => relB.sym.filter(s => s && s.animate && !s.scatter), app, money, xf, bet, save, setBal, setTurbo, startAuto, stopAuto, speed, press, canPay,
+Object.assign(TD, { _relics: () => relB.sym.filter(s => s && s.animate && !s.scatter), app, money, xf, bet, save, setBal, setTurbo, startAuto, stopAuto, speed, press, canPay, pickBet,
   buy: F => run(F.id, cents(F.price * bet())), replay: h => run(null, 0, h.book), addBalance: n => { S.balance = cents(S.balance + n); setBal(); pop(balR.v, 1.3); }, resetBalance: () => { S.balance = C.startBalance; setBal(); } });
-turboLab.text = S.turbo ? '×' + C.speeds[S.turbo] : 'TURBO'; btns.turbo.paint(S.turbo > 0); speed(); resetPanel(); setBal(); zeroWin(); setBet(); TD.UI.init(); document.getElementById('load').remove(); TD.ready = true;
+turboLab.text = S.turbo ? '×' + C.speeds[S.turbo] : 'TURBO'; btns.turbo.paint(S.turbo > 0); speed(); resetPanel(); setBal(); zeroWin(); setBet(); TD.UI.init(); document.getElementById('load').remove(); TD.ready = true; if (S.intro) TD.UI.intro();
 })().catch(e => { console.error(e); document.getElementById('load').textContent = 'The game could not start: ' + e.message; });
