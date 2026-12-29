@@ -1,0 +1,33 @@
+mask.webp
+size: 768,880
+filter: MipMapLinearLinear,Linear
+mask
+bounds: 3,3,327,372
+fire/fire_01
+bounds: 334,3,141,211
+fire/fire_02
+bounds: 479,3,141,211
+fire/fire_03
+bounds: 624,3,141,211
+fire/fire_04
+bounds: 3,379,141,211
+fire/fire_05
+bounds: 148,379,141,211
+fire/fire_06
+bounds: 293,379,141,211
+fire/fire_07
+bounds: 438,379,141,211
+fire/fire_08
+bounds: 583,379,141,211
+fire/fire_09
+bounds: 3,594,141,211
+fire/fire_10
+bounds: 148,594,141,211
+fire/fire_11
+bounds: 293,594,141,211
+fire/fire_12
+bounds: 438,594,141,211
+eye_glow
+bounds: 3,809,233,67
+spark
+bounds: 240,809,64,64

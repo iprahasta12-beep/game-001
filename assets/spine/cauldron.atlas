@@ -1,0 +1,11 @@
+cauldron.webp
+size: 768,508
+filter: MipMapLinearLinear,Linear
+pot
+bounds: 3,3,356,366
+pot_front
+bounds: 363,3,356,366
+inner_glow
+bounds: 3,373,337,130
+spark
+bounds: 344,373,64,64

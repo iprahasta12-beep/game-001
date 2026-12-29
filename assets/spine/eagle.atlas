@@ -1,0 +1,9 @@
+eagle.webp
+size: 512,312
+filter: MipMapLinearLinear,Linear
+body
+bounds: 3,3,142,304
+wing_l
+bounds: 149,3,163,154
+wing_r
+bounds: 316,3,163,154

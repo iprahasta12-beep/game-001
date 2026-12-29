@@ -1,0 +1,23 @@
+scarab.webp
+size: 512,560
+filter: MipMapLinearLinear,Linear
+body
+bounds: 3,3,247,348
+wing_r
+bounds: 254,3,106,139
+wing_l
+bounds: 364,3,109,138
+head_glow
+bounds: 3,355,214,113
+leg_l3
+bounds: 221,355,60,94
+leg_r3
+bounds: 285,355,59,94
+leg_l2
+bounds: 348,355,67,89
+leg_r2
+bounds: 419,355,67,89
+leg_l1
+bounds: 3,472,78,84
+leg_r1
+bounds: 85,472,78,84

@@ -1,0 +1,33 @@
+cup.webp
+size: 896,780
+filter: MipMapLinearLinear,Linear
+cup
+bounds: 3,3,320,344
+cup_front
+bounds: 327,3,320,312
+fire/fire_01
+bounds: 651,3,141,211
+fire/fire_02
+bounds: 3,351,141,211
+fire/fire_03
+bounds: 148,351,141,211
+fire/fire_04
+bounds: 293,351,141,211
+fire/fire_05
+bounds: 438,351,141,211
+fire/fire_06
+bounds: 583,351,141,211
+fire/fire_07
+bounds: 728,351,141,211
+fire/fire_08
+bounds: 3,566,141,211
+fire/fire_09
+bounds: 148,566,141,211
+fire/fire_10
+bounds: 293,566,141,211
+fire/fire_11
+bounds: 438,566,141,211
+fire/fire_12
+bounds: 583,566,141,211
+spark
+bounds: 728,566,64,64

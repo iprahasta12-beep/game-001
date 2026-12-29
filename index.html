@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Treasure Digger</title>
+<style>
+@font-face{font-family:Volkhov;font-weight:700;src:url(fonts/volkhov-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Open Sans";font-weight:400;src:url(fonts/open-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Open Sans";font-weight:700;src:url(fonts/open-sans-latin-700-normal.woff2) format("woff2")}
+:root{color-scheme:dark;--gold:#ffc84a;--line:#4d6b62;--ink:#fbeedd;--dim:#a3bdb3}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:#000d0b;color:var(--ink);font:16px/1.5 "Open Sans",Arial,sans-serif;overflow:hidden}
+#game{position:fixed;inset:0;margin:auto;width:min(100vw,56.25vh);width:min(100vw,56.25dvh);aspect-ratio:9/16;touch-action:manipulation;user-select:none;-webkit-user-select:none}#game canvas{display:block}
+@media(min-width:800px){.tools #game{right:340px;width:min(100vw - 340px,56.25dvh)}}
+#load{position:fixed;inset:0;display:grid;place-content:center;text-align:center;padding:24px;background:#001814;font:700 24px Volkhov,Georgia,serif;color:var(--gold)}
+h2,h3{font-family:Volkhov,Georgia,serif;margin:0;line-height:1.2}h2{font-size:22px;color:var(--gold)}h3{font-size:16px;margin:20px 0 8px}h3:first-child{margin-top:0}p{margin:8px 0}
+button,select{font:inherit;color:inherit;background:#0b2b25;border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:44px;cursor:pointer}button:hover:not(:disabled){background:#144038}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.x{border:0;background:none;min-width:44px;font-size:18px}.gold{background:linear-gradient(#ffd96b,#d98a12);border-color:#ffe9a6;color:#2a1600;font-weight:700}.gold:hover:not(:disabled){background:linear-gradient(#ffe58f,#e89a22)}.gold small{display:block;font-size:12px;line-height:1.2}.wide,.line{width:100%;margin-top:8px}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 8px 8px 20px;border-bottom:1px solid var(--line)}
+dialog{border:2px solid #b9791a;border-radius:14px;padding:0;background:#04211c;color:inherit;width:min(620px,calc(100vw - 24px));max-height:min(860px,calc(100dvh - 24px));overflow:hidden}dialog[open]{display:flex}dialog::backdrop{background:rgba(0,12,10,.75)}
+.in{display:flex;flex-direction:column;width:100%;min-height:0}.in .body{padding:20px;overflow:auto}
+.card{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:12px;border:1px solid var(--line);border-left:4px solid var(--c,var(--gold));border-radius:10px;margin-bottom:10px;background:#072a24}.card img{width:64px;height:64px;object-fit:contain}.card h3,.card p{margin:0}.card p{color:var(--dim)}.card .gold{min-width:112px;font-variant-numeric:tabular-nums}
+.row{display:flex;justify-content:space-between;align-items:center;min-height:48px;gap:12px;cursor:pointer}input[type=checkbox]{width:24px;height:24px;accent-color:var(--gold);flex:none}input[type=range]{width:100%;accent-color:var(--gold);min-height:32px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{flex:1 1 auto}.row,figcaption b{font-weight:700}[aria-pressed=true]{border-color:var(--gold);background:#3a2a06;color:var(--gold)}
+.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}figure{margin:0;text-align:center;font-size:13px;line-height:1.35}figure img{width:100%;height:64px;object-fit:contain}figure b{display:block;color:var(--gold)}@media(max-width:480px){.grid5{grid-template-columns:repeat(3,1fr)}.card{grid-template-columns:48px 1fr auto}.card img{width:48px;height:48px}.card .gold{min-width:92px}}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}.dim{color:var(--dim);font-size:14px}.hl{color:var(--gold)}ol{margin:8px 0;padding-left:22px}
+#tools{position:fixed;inset:0 0 0 auto;width:min(340px,100vw);background:#04211c;border-left:1px solid var(--line);display:flex;flex-direction:column;z-index:5}#tools .body{padding:16px 20px 32px;overflow:auto}#tools select{width:100%}#tools .seg button{font-size:14px;padding:6px 8px}
+.hist{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}.hist b{color:var(--gold)}.hist small{display:block;color:var(--dim)}output{color:var(--gold)}
+pre{background:#001410;border:1px solid var(--line);border-radius:8px;padding:10px;overflow:auto;max-height:260px;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace}summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+#tab{position:fixed;right:0;top:12px;border-radius:8px 0 0 8px;font-size:13px;z-index:4;border-right:0;background:rgba(4,33,28,.85)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,160px);background:#04211c;border:1px solid var(--gold);border-radius:10px;padding:10px 16px;max-width:calc(100vw - 32px);transition:transform .25s;z-index:9}#toast.on{transform:translate(-50%,0)}@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+</style></head>
+<body><div id="game"></div><button id="tab">Test</button><aside id="tools" aria-label="Test tools" hidden></aside><div id="toast" role="status"></div><div id="load">Loading Treasure Digger</div>
+<script src="lib/pixi.min.js"></script><script src="lib/spine-pixi-v8.min.js"></script><script src="js/config.js"></script><script src="js/math.js"></script><script src="js/assets.js"></script><script src="js/engine.js"></script><script src="js/ui.js"></script><script src="js/game.js"></script>
+</body></html>

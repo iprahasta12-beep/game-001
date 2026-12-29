@@ -1,0 +1,41 @@
+scatter.webp
+size: 896,984
+filter: MipMapLinearLinear,Linear
+frame
+bounds: 3,3,509,515
+door_light
+bounds: 516,3,323,323
+door_rays
+bounds: 3,522,323,323
+scene
+bounds: 330,522,262,260
+needle
+bounds: 596,522,74,116
+needle_shadow
+bounds: 674,522,76,114
+letter_1
+bounds: 754,522,64,91
+letter_2
+bounds: 822,522,63,90
+letter_7
+bounds: 3,849,73,89
+letter_3
+bounds: 80,849,76,88
+letter_4
+bounds: 160,849,55,88
+letter_5
+bounds: 219,849,55,88
+letter_6
+bounds: 278,849,56,88
+spark
+bounds: 338,849,64,64
+path_glow_1
+bounds: 406,849,210,40
+path_glow_2
+bounds: 620,849,216,38
+path_glow_3
+bounds: 3,942,171,37
+path_glow_4
+bounds: 178,942,155,25
+path_glow_5
+bounds: 337,942,117,24
