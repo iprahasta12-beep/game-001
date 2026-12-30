@@ -1,0 +1,49 @@
+bonus_win.webp
+size: 2048,2048
+filter: Linear,Linear
+arch
+bounds: 2,547,1031,795
+coin
+bounds: 353,1888,175,134
+coins
+bounds: 2,406,1058,137
+door_l
+bounds: 629,1346,313,538
+door_r
+bounds: 946,1346,309,538
+fx_dust
+bounds: 602,1888,128,128
+fx_glow
+bounds: 1775,2,256,256
+fx_rays
+bounds: 1259,2,512,512
+fx_spark
+bounds: 1940,490,96,96
+letter_1_B
+bounds: 1482,518,159,225
+letter_2_O
+bounds: 1775,262,161,230
+letter_3_N
+bounds: 1037,643,166,225
+letter_4_U
+bounds: 1775,496,152,230
+letter_5_S
+bounds: 1064,406,146,233
+letter_6_W
+bounds: 1259,518,219,225
+letter_7_I
+bounds: 1940,262,92,224
+letter_8_N
+bounds: 1645,730,165,224
+needle
+bounds: 532,1888,66,151
+pillar_gem_l
+bounds: 1931,590,63,81
+pillar_gem_r
+bounds: 1931,675,61,81
+scroll
+bounds: 2,1888,347,140
+sign
+bounds: 2,2,1240,400
+vault
+bounds: 2,1346,623,535

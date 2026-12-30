@@ -40,6 +40,9 @@ const Snd = { sfx: true, music: false, ctx: null, mus: null,
       case 'big': arp([392, 523, 659, 784, 1047, 1319, 1568], .09, .5, .12); T(65, 1, 'sine', .25); break;
       case 'coin': T(1900 + Math.random() * 500, .07, 'triangle', .035); break;
       case 'lose': T(220, .2, 'sine', .06, 0, .7); break;
+      case 'gate': this.noise(.6, .3, 160); this.noise(.5, .16, 420, .05); T(58, .7, 'sine', .3, 0, .7); arp([294, 440, 587], .08, .7, .07); break;
+      case 'whoosh': this.noise(.9, .22, 700); this.noise(.6, .2, 1900, .25); T(110, .9, 'sine', .16, 0, 4); break;
+      case 'arrive': T(55, 1.1, 'sine', .32, 0, .6); this.noise(.5, .14, 3500); arp([392, 587, 784, 1175], .05, 1, .09); break;
       case 'feature': [98, 98, 131, 147].forEach((f, i) => { T(f, .4, 'sine', .3, i * .22, .6); this.noise(.12, .12, 500, i * .22); }); arp([392, 494, 587, 784], .22, .7, .09); break;
     } },
   setMusic(on) { this.music = on; const a = this.ctx; if (!a) return; if (!on || this.mus) { if (!on && this.mus) { clearInterval(this.mus.timer); this.mus.out.disconnect(); this.mus = null; } return; }

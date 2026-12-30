@@ -1,0 +1,45 @@
+sign_trail.webp
+size: 2048,1536
+filter: Linear,Linear
+fx_dust
+bounds: 1312,1364,128,128
+fx_glow
+bounds: 1776,2,256,256
+fx_leaf
+bounds: 1016,1203,84,52
+fx_mote
+bounds: 1184,1148,48,48
+fx_rays
+bounds: 2,976,512,512
+fx_spark
+bounds: 1166,1430,96,96
+letter_01_J
+bounds: 995,1259,167,230
+letter_02_U
+bounds: 1776,262,173,220
+letter_03_N
+bounds: 1358,486,182,213
+letter_04_G
+bounds: 1016,976,164,223
+letter_05_L
+bounds: 1184,928,135,216
+letter_06_E
+bounds: 1312,1148,148,212
+letter_07_T
+bounds: 1544,451,162,213
+letter_08_R
+bounds: 1166,486,188,217
+letter_09_A
+bounds: 1273,707,195,215
+letter_10_I
+bounds: 1166,707,103,217
+letter_11_L
+bounds: 1166,1203,142,223
+plant_l
+bounds: 518,976,494,279
+plant_r
+bounds: 518,1259,473,264
+scene
+bounds: 2,451,1160,521
+sign
+bounds: 2,2,1770,445

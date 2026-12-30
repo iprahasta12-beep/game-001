@@ -1,0 +1,55 @@
+sign_temple.webp
+size: 2048,1536
+filter: Linear,Linear
+fx_dust
+bounds: 509,1372,128,128
+fx_glow
+bounds: 518,856,256,256
+fx_mote
+bounds: 955,1046,48,48
+fx_rays
+bounds: 2,856,512,512
+fx_spark
+bounds: 1921,572,96,96
+leaf_front_l
+bounds: 2,1372,252,142
+leaf_front_r
+bounds: 258,1372,247,141
+leaf_mid_l
+bounds: 1659,2,306,178
+leaf_mid_r
+bounds: 1659,184,299,178
+leaf_up_l
+bounds: 518,1116,243,239
+leaf_up_r
+bounds: 765,1116,239,239
+letter_01_H
+bounds: 778,856,173,211
+letter_02_I
+bounds: 1143,628,89,198
+letter_03_D
+bounds: 1176,426,153,197
+letter_04_D
+bounds: 1236,628,152,197
+letter_05_E
+bounds: 1008,1046,132,198
+letter_06_N
+bounds: 871,426,156,198
+letter_07_T
+bounds: 1031,426,141,198
+letter_08_E
+bounds: 1132,832,131,198
+letter_09_M
+bounds: 955,842,173,200
+letter_10_P
+bounds: 1005,628,134,200
+letter_11_L
+bounds: 1921,366,120,202
+letter_12_E
+bounds: 871,628,130,210
+moon
+bounds: 1659,366,258,258
+pyramid
+bounds: 2,426,865,426
+sign
+bounds: 2,2,1653,420

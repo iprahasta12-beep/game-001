@@ -1,0 +1,45 @@
+mega_win.webp
+size: 2048,1536
+filter: Linear,Linear
+coin
+bounds: 1248,1397,175,134
+coins
+bounds: 2,402,1207,181
+fx_dust
+bounds: 687,1405,128,128
+fx_glow
+bounds: 853,888,256,256
+fx_rays
+bounds: 2,1000,512,512
+fx_spark
+bounds: 136,587,96,96
+gem_crystal
+bounds: 1289,951,169,178
+gem_emerald
+bounds: 518,1405,165,127
+gem_ruby
+bounds: 2,587,130,104
+hub
+bounds: 518,1000,331,332
+letter_1_M
+bounds: 1025,1148,219,252
+letter_2_E
+bounds: 1248,1143,143,250
+letter_3_G
+bounds: 853,1148,168,253
+letter_4_A
+bounds: 1537,699,189,245
+letter_5_W
+bounds: 1289,699,244,248
+letter_6_I
+bounds: 1951,2,91,249
+letter_7_N
+bounds: 1113,888,172,251
+sign
+bounds: 2,2,1245,396
+steps_l
+bounds: 612,587,592,297
+steps_r
+bounds: 2,699,606,297
+wheel
+bounds: 1251,2,696,693

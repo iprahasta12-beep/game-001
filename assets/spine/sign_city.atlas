@@ -1,0 +1,53 @@
+sign_city.webp
+size: 2048,2048
+filter: Linear,Linear
+bushes
+bounds: 2,843,763,168
+front
+bounds: 2,702,1311,137
+fx_dust
+bounds: 2,1915,128,128
+fx_glow
+bounds: 1741,131,256,256
+fx_mote
+bounds: 1627,650,48,48
+fx_rays
+bounds: 769,843,512,512
+fx_spark
+bounds: 1939,650,96,96
+glow_c
+bounds: 1285,1141,510,205
+glow_l
+bounds: 374,1321,185,62
+glow_r
+bounds: 420,1895,192,137
+glow_sign
+bounds: 2,454,1621,244
+letter_01_L
+bounds: 1741,391,210,255
+letter_02_O
+bounds: 190,1663,226,245
+letter_03_S
+bounds: 2,1663,184,248
+letter_04_T
+bounds: 374,1405,192,241
+letter_05_C
+bounds: 1799,1141,205,260
+letter_06_I
+bounds: 420,1650,130,241
+letter_07_T
+bounds: 570,1321,192,241
+letter_08_Y
+bounds: 2,1015,241,250
+plant_l
+bounds: 190,1912,213,133
+plant_r
+bounds: 1741,2,261,125
+pyramid
+bounds: 1317,702,618,435
+sign
+bounds: 2,2,1735,448
+temple_l
+bounds: 374,1015,354,302
+temple_r
+bounds: 2,1359,368,300

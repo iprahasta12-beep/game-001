@@ -1,0 +1,51 @@
+sign_tomb.webp
+size: 2048,1536
+filter: Linear,Linear
+chamber
+bounds: 2,410,762,540
+column_l
+bounds: 518,954,221,353
+column_r
+bounds: 1614,124,228,355
+flame_l
+bounds: 900,410,61,95
+flame_r
+bounds: 1032,1428,62,95
+fx_dust
+bounds: 768,410,128,128
+fx_glow
+bounds: 743,954,256,256
+fx_mote
+bounds: 1997,345,48,48
+fx_rays
+bounds: 2,954,512,512
+fx_spark
+bounds: 866,1428,96,96
+keystone
+bounds: 768,774,190,148
+letter_01_G
+bounds: 518,1311,170,217
+letter_02_O
+bounds: 692,1311,170,217
+letter_03_L
+bounds: 1094,560,132,210
+letter_04_D
+bounds: 934,560,156,210
+letter_05_E
+bounds: 1003,988,130,210
+letter_06_N
+bounds: 768,560,162,210
+letter_07_T
+bounds: 1846,345,147,211
+letter_08_O
+bounds: 1846,124,170,217
+letter_09_M
+bounds: 866,1214,185,210
+letter_10_B
+bounds: 1003,774,146,210
+lid
+bounds: 1614,2,401,118
+sign
+bounds: 2,2,1608,404
+star
+bounds: 966,1428,62,95

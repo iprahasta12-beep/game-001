@@ -14,8 +14,9 @@ Unzip the whole folder, then double-click `index.html`. It runs offline in any c
 | T | Turbo: ×1, ×1.8, ×3 |
 | M | Sound on or off |
 | D, or the Test tab | Test tools |
+| Esc | Close the open panel |
 
-The canvas is 1080×1920 (9:16 portrait) and scales to fit the window.
+The canvas is 1080×1920 (9:16 portrait) and scales to fit the window. Everything is drawn inside it: menus, rules, messages and win screens (`js/ui.js`). Only the test tools sit outside it, as a panel on the right.
 
 ## Test tools
 
@@ -59,7 +60,10 @@ The game follows the official rules PDF, with Treasure Digger names. Two things 
 
 - **Names, prizes, prices, bets, colours:** `js/config.js`
 - **Gems, boards, background:** replace a file in `assets/`, keeping its name, then run `node tools/bake-art.js`.
+- **Bonus transition:** `bg_trail`, `bg_temple`, `bg_tomb` and `bg_city` (1080×1920) are the bonus backgrounds. `gate_frame`, `gate_door_left`, `gate_door_right` and `gate_needle` make the gate. Swap them the same way. If a new `gate_frame` has a different shape, also update `GATE` and `DOOR` in `js/game.js`. `STYLE` there sets each bonus's fly-through time and shake, and `PLAY_TINT` sets how much darker the background gets during rounds.
 - **Relics and scatter:** these are Spine 4.3 skeletons in `assets/spine/`. Export the new version from Spine 4.3 as JSON with a one-page atlas and WebP or PNG image, keep the file names, then run `node tools/bake-art.js`. Relics need a `charge` animation. The scatter needs `land`, `wait` and `trigger`. A `_stone` image is a grey copy of a relic's page and must match its atlas layout.
+- **Bonus signs:** `sign_trail`, `sign_temple`, `sign_tomb` and `sign_city` in `assets/spine/` show when a bonus starts. Each needs the animations `in`, `loop` and `out`, and the events `hit` and `done` in `in`. `SIGN` in `js/game.js` sets their width and height.
+- **Win screens:** `big_win`, `mega_win` and `bonus_win` in `assets/spine/` are Spine 4.3 skeletons. Each needs the animations `in`, `loop` and `out`, the events `hit` and `count_start` in `in`, and a bone named `amount` for the number. `bigWin` and `megaWin` in `js/config.js` set when they show. `WIN` in `js/game.js` sets their width (`.6` = 60% of the screen) and height.
 - **Flat images:** `relic1` to `relic5` and `scatter` in `assets/` are only used in the menus.
 
 ## Licences

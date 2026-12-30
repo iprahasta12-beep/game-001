@@ -1,0 +1,51 @@
+big_win.webp
+size: 2048,1536
+filter: Linear,Linear
+body
+bounds: 1105,1037,283,338
+coin
+bounds: 1861,2,175,134
+coins
+bounds: 2,458,1114,149
+collar_l
+bounds: 1120,458,90,117
+collar_r
+bounds: 1106,879,89,116
+fx_dust
+bounds: 1905,268,128,128
+fx_glow
+bounds: 1645,269,256,256
+fx_rays
+bounds: 2,778,512,512
+fx_spark
+bounds: 1905,400,96,96
+gem_red
+bounds: 935,611,166,126
+gem_teal
+bounds: 1861,140,169,124
+head
+bounds: 743,1296,322,192
+letter_1_B
+bounds: 1436,2,205,264
+letter_2_I
+bounds: 1645,2,107,263
+letter_3_G
+bounds: 1230,2,202,268
+letter_4_W
+bounds: 1106,611,289,264
+letter_5_I
+bounds: 1756,2,101,263
+letter_6_N
+bounds: 1230,274,207,264
+shell_l
+bounds: 518,1145,221,362
+shell_r
+bounds: 518,778,220,363
+sign
+bounds: 2,2,1224,452
+steps
+bounds: 2,611,929,163
+wing_l
+bounds: 742,778,360,255
+wing_r
+bounds: 743,1037,358,255
